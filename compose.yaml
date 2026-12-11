@@ -1,0 +1,23 @@
+services:
+  database:
+    image: mysql:8.4
+    container_name: javapay-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: local-root-password
+      MYSQL_DATABASE: javapay
+      MYSQL_USER: javapay_app
+      MYSQL_PASSWORD: javapay-local-password
+    ports:
+      - "3306:3306"
+    volumes:
+      - javapay_data:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/sample-data.sql:/docker-entrypoint-initdb.d/02-sample-data.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-plocal-root-password"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  javapay_data:

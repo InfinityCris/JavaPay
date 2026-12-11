@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="14" styleClass="dialog-root">
+    <Label text="Clientes" styleClass="dialog-title"/>
+    <TableView fx:id="customerTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Nombre" prefWidth="220"/>
+            <TableColumn fx:id="emailColumn" text="Correo" prefWidth="260"/>
+            <TableColumn fx:id="phoneColumn" text="Teléfono" prefWidth="150"/>
+        </columns>
+    </TableView>
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Nuevo cliente" onAction="#onNew" styleClass="button-primary"/>
+        <Button text="Editar" onAction="#onEdit" styleClass="button-secondary"/>
+        <Button text="Eliminar" onAction="#onDelete" styleClass="button-danger"/>
+        <Button text="Cerrar" onAction="#onClose" styleClass="button-secondary"/>
+    </HBox>
+</VBox>

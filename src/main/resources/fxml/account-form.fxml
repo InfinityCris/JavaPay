@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="14" styleClass="dialog-root">
+    <Label fx:id="titleLabel" text="Cuenta" styleClass="dialog-title"/>
+    <GridPane hgap="12" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Número de cuenta" GridPane.rowIndex="0"/>
+        <Label fx:id="accountNumberLabel" text="Se asignará al guardar" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="muted-text"/>
+        <Label text="Cliente" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="customerCombo" promptText="Selecciona un cliente" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="" GridPane.rowIndex="2"/>
+        <Button text="Crear cliente" onAction="#onNewCustomer" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="button-link"/>
+        <Label text="Tipo de cuenta" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="typeCombo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label text="Tasa anual (%)" GridPane.rowIndex="4"/>
+        <TextField fx:id="rateField" promptText="Ejemplo: 4,5" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        <VBox fx:id="savingsFields" spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <Label text="Saldo mínimo para generar interés (CLP)"/>
+            <TextField fx:id="minimumBalanceField" promptText="0"/>
+        </VBox>
+        <VBox fx:id="termFields" spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <Label text="Plazo (meses)"/>
+            <TextField fx:id="termMonthsField" promptText="Entre 1 y 120"/>
+        </VBox>
+    </GridPane>
+    <Label fx:id="messageLabel" wrapText="true" styleClass="error-text"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancel" styleClass="button-secondary"/>
+        <Button text="Guardar" onAction="#onSave" styleClass="button-primary"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,62 @@
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f7fb;
+    -fx-text-fill: #182434;
+}
+.app-root { -fx-background-color: #f4f7fb; }
+.page-header {
+    -fx-padding: 24 28 20 28;
+    -fx-background-color: linear-gradient(to right, #102a43, #174a6e);
+}
+.brand-title { -fx-font-size: 28px; -fx-font-weight: 800; -fx-text-fill: white; }
+.muted-text { -fx-text-fill: #718096; }
+.page-header .muted-text { -fx-text-fill: #c7d6e2; }
+.metrics-row { -fx-alignment: center-left; }
+.metric-card {
+    -fx-padding: 14 18 14 18;
+    -fx-background-color: rgba(255,255,255,0.96);
+    -fx-background-radius: 10;
+    -fx-min-width: 200;
+}
+.metric-caption { -fx-text-fill: #5c6f82; -fx-font-size: 12px; }
+.metric-value { -fx-text-fill: #123c5a; -fx-font-size: 20px; -fx-font-weight: 700; }
+.content-area { -fx-padding: 20 28 18 28; }
+.footer-bar { -fx-padding: 10 28 12 28; -fx-background-color: #e9eff5; }
+.button {
+    -fx-background-radius: 7;
+    -fx-padding: 9 14;
+    -fx-cursor: hand;
+    -fx-font-weight: 600;
+}
+.button-primary { -fx-background-color: #137c8b; -fx-text-fill: white; }
+.button-primary:hover { -fx-background-color: #0e6673; }
+.button-secondary { -fx-background-color: #e4ebf2; -fx-text-fill: #233b53; }
+.button-secondary:hover { -fx-background-color: #d4e0eb; }
+.button-danger { -fx-background-color: #fae2e2; -fx-text-fill: #a12a2a; }
+.button-danger:hover { -fx-background-color: #f3caca; }
+.button-link { -fx-background-color: transparent; -fx-text-fill: #087e8b; -fx-underline: true; -fx-padding: 2 0; }
+.text-field, .combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #d5dee8;
+    -fx-background-color: white;
+    -fx-padding: 8;
+}
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-border-color: #dce4ec;
+    -fx-border-radius: 9;
+}
+.table-view .column-header-background { -fx-background-color: #e8eff5; }
+.table-view .column-header .label { -fx-text-fill: #304b63; -fx-font-weight: 700; }
+.table-row-cell { -fx-cell-size: 42px; }
+.table-row-cell:filled:selected { -fx-background-color: #d8edf0; }
+.table-cell { -fx-padding: 8 10; }
+.status-active { -fx-text-fill: #177245; -fx-font-weight: 700; }
+.status-frozen { -fx-text-fill: #a8650b; -fx-font-weight: 700; }
+.status-closed { -fx-text-fill: #8e3b43; -fx-font-weight: 700; }
+.dialog-root { -fx-padding: 22; -fx-background-color: #f7f9fc; -fx-min-width: 440; }
+.dialog-title { -fx-font-size: 21px; -fx-font-weight: 700; -fx-text-fill: #143a56; }
+.error-text { -fx-text-fill: #b42318; -fx-font-weight: 600; }

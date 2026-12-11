@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="app-root">
+    <top>
+        <VBox spacing="18" styleClass="page-header">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="JavaPay" styleClass="brand-title"/>
+                    <Label text="Administración de cuentas e intereses" styleClass="muted-text"/>
+                </VBox>
+                <Button text="Clientes" onAction="#onManageCustomers" styleClass="button-secondary"/>
+                <Button text="Actualizar" onAction="#onRefresh" styleClass="button-secondary"/>
+            </HBox>
+            <HBox spacing="14" styleClass="metrics-row">
+                <VBox spacing="4" styleClass="metric-card">
+                    <Label text="Cuentas registradas" styleClass="metric-caption"/>
+                    <Label fx:id="countValue" text="0" styleClass="metric-value"/>
+                </VBox>
+                <VBox spacing="4" styleClass="metric-card">
+                    <Label text="Saldo total" styleClass="metric-caption"/>
+                    <Label fx:id="balanceValue" text="$ 0" styleClass="metric-value"/>
+                </VBox>
+                <VBox spacing="4" styleClass="metric-card">
+                    <Label text="Interés mensual estimado" styleClass="metric-caption"/>
+                    <Label fx:id="interestValue" text="$ 0" styleClass="metric-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="14" styleClass="content-area">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Buscar por cuenta, cliente o correo" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="typeFilter" prefWidth="180"/>
+                <Button text="Nueva cuenta" onAction="#onNewAccount" styleClass="button-primary"/>
+            </HBox>
+            <TableView fx:id="accountTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="numberColumn" text="Cuenta" prefWidth="150"/>
+                    <TableColumn fx:id="typeColumn" text="Tipo" prefWidth="140"/>
+                    <TableColumn fx:id="customerColumn" text="Cliente" prefWidth="190"/>
+                    <TableColumn fx:id="statusColumn" text="Estado" prefWidth="110"/>
+                    <TableColumn fx:id="balanceColumn" text="Saldo" prefWidth="145"/>
+                    <TableColumn fx:id="interestColumn" text="Interés mensual" prefWidth="155"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button text="Editar" onAction="#onEditAccount" styleClass="button-secondary"/>
+                <Button text="Eliminar" onAction="#onDeleteAccount" styleClass="button-danger"/>
+                <Separator orientation="VERTICAL"/>
+                <Button text="Abonar" onAction="#onDeposit" styleClass="button-primary"/>
+                <Button text="Girar" onAction="#onWithdraw" styleClass="button-secondary"/>
+                <Button text="Abonar intereses" onAction="#onApplyInterest" styleClass="button-secondary"/>
+                <Button text="Cambiar estado" onAction="#onAdvanceStatus" styleClass="button-secondary"/>
+                <Button text="Movimientos" onAction="#onTransactionHistory" styleClass="button-secondary"/>
+            </HBox>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox styleClass="footer-bar">
+            <Label text="JavaPay · Pesos chilenos (CLP) · Datos demostrativos" styleClass="muted-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>

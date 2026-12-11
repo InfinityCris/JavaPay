@@ -118,4 +118,3 @@ El proyecto ya incluye .gitignore. Para crear el repositorio remoto desde GitHub
 ## Licencia
 
 Este proyecto se distribuye bajo la licencia MIT. Consulta LICENSE.
-
