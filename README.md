@@ -103,18 +103,24 @@ Los controladores JavaFX llaman al BankRepository; el repositorio coordina las r
 ## Base de datos y seguridad
 
 - Las operaciones SQL usan PreparedStatement.
-- Las credenciales se leen desde variables de entorno; no se guardan en el repositorio.
+- Las credenciales se leen desde variables de entorno. El repositorio incluye valores predeterminados solo para la demostración local; cámbialos fuera de ese entorno y no agregues credenciales personales.
 - sql/schema.sql está pensado para desarrollo local. Ajusta el usuario, contraseña y permisos según tu entorno.
 - Los datos del script de ejemplo son ficticios. No uses información personal o financiera real.
 
-## Publicar en GitHub
+## Modelo de datos y normalización
 
-El proyecto ya incluye .gitignore. Para crear el repositorio remoto desde GitHub, crea uno vacío llamado JavaPay y luego ejecuta:
+El diagrama entidad-relación, las claves, las cardinalidades y la explicación de primera, segunda y tercera forma normal están en [docs/erd.md](docs/erd.md). El esquema ejecutable es [sql/schema.sql](sql/schema.sql), y los datos demostrativos están en [sql/sample-data.sql](sql/sample-data.sql).
 
-    git remote add origin https://github.com/TU-USUARIO/JavaPay.git
-    git branch -M main
-    git push -u origin main
+## Repositorio público
+
+El código está disponible en GitHub: https://github.com/InfinityCris/JavaPay
+
+Para clonar el proyecto y conservar el historial Git:
+
+    git clone https://github.com/InfinityCris/JavaPay.git
+    cd JavaPay
 
 ## Licencia
 
 Este proyecto se distribuye bajo la licencia MIT. Consulta LICENSE.
+
